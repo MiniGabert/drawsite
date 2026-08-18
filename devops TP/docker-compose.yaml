@@ -1,0 +1,8 @@
+services:  
+  blindtest_front:
+    image: thomasherve/blind-test-frontend
+    ports:
+      - 80:443
+    environment: 
+      - VENV=NOMVENV 
+

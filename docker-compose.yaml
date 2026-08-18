@@ -1,8 +1,27 @@
-services:  
-  blindtest_front:
-    image: thomasherve/blind-test-frontend
-    ports:
-      - 80:443
-    environment: 
-      - VENV=NOMVENV 
+services: 
 
+#------------------------------------------------
+  frontend: 
+    image: draw-frontend
+    ports:
+    - 80:80
+    environment: 
+      BACKEND_URL: localhost:8000
+#------------------------------------------------
+  backend:
+    image: draw-backend
+    environment:
+      DATABASE_URL: postgresql://draw:draw@database:5432/draw
+    ports:
+      - 8000:8000
+    volumes: 
+      - ./images:/images
+#------------------------------------------------
+  database:
+    image: "postgres:latest"
+    environment:
+      POSTGRES_USER: draw # The PostgreSQL user (useful to connect to the database)
+      POSTGRES_PASSWORD: draw # The PostgreSQL password (useful to connect to the database)
+      POSTGRES_DB: draw # The PostgreSQL default database (automatically created at first launch)
+
+  
