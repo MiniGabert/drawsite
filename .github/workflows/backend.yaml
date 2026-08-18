@@ -1,0 +1,22 @@
+name: 'Backend'
+
+on:
+  push:
+    branches: 
+      - main
+      - feature/**
+    paths:
+      - backend/**
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Connect to dockerhub
+      run: docker login -u ${{secrets.DOCKER_LOGIN}} -p ${{secrets.DOCKER_PASSWORD}}
+    - name: Build the Docker image
+      run: cd backend && docker build . -t ${{secrets.DOCKER_LOGIN}}/draw-backend --output type=registry
